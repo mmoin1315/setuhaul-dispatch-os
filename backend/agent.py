@@ -1,7 +1,7 @@
 import os
 import json
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openrouter import ChatOpenRouter
 from langchain_core.tools import tool
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, ToolMessage
 
@@ -73,11 +73,11 @@ SESSIONS: dict[str, list] = {}
 
 
 def get_llm():
-    api_key = os.getenv("GOOGLE_API_KEY")
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    return ChatGoogleGenerativeAI(
+    api_key = os.getenv("OPENROUTER_API_KEY")
+    model = os.getenv("OPENROUTER_MODEL", "google/gemini-4-hydrogen")
+    return ChatOpenRouter(
         model=model,
-        google_api_key=api_key,
+        api_key=api_key,
         temperature=0.1,
     ).bind_tools(TOOLS)
 
